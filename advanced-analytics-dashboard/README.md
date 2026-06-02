@@ -100,7 +100,6 @@ Getting started
 
 cd advanced-analytics-dashboard
 
----
 
 ## Backend Setup
 -cd backend
@@ -111,6 +110,7 @@ cd advanced-analytics-dashboard
 -cd frontend
 -npm install
 -npm run dev
+
 
 backend runs on:
 http://localhost:5000
