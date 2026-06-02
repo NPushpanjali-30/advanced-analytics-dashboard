@@ -1,0 +1,198 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* LOGIN */
+
+.login-page {
+  height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  background: #0f172a;
+}
+
+.login-box {
+  width: 380px;
+
+  background: white;
+
+  padding: 40px;
+
+  border-radius: 16px;
+
+  text-align: center;
+}
+
+.login-box h1 {
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  margin-bottom: 25px;
+
+  color: gray;
+}
+
+.login-box input {
+  width: 100%;
+
+  padding: 14px;
+
+  margin-top: 15px;
+
+  border-radius: 10px;
+
+  border: 1px solid #ddd;
+}
+
+.login-box button {
+  width: 100%;
+
+  padding: 14px;
+
+  margin-top: 20px;
+
+  border: none;
+
+  background: #2563eb;
+
+  color: white;
+
+  border-radius: 10px;
+
+  font-size: 16px;
+
+  cursor: pointer;
+}
+
+/* DASHBOARD */
+
+.dashboard-layout {
+  display: flex;
+
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+
+  background: #111827;
+
+  color: white;
+
+  padding: 30px;
+}
+
+.sidebar h2 {
+  margin-bottom: 30px;
+}
+
+.sidebar button {
+  width: 100%;
+
+  padding: 14px;
+
+  margin-bottom: 15px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #1f2937;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.dashboard-content {
+  flex: 1;
+
+  padding: 40px;
+
+  background: #f1f5f9;
+}
+
+.dashboard-content h1 {
+  margin-bottom: 30px;
+}
+
+.kpi-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 20px;
+}
+
+.kpi-card {
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 14px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.kpi-card h3 {
+  color: gray;
+
+  margin-bottom: 10px;
+}
+
+.kpi-card h2 {
+  font-size: 32px;
+}
+.switch-auth {
+  margin-top: 20px;
+
+  text-align: center;
+}
+
+.switch-auth span {
+  color: #2563eb;
+
+  cursor: pointer;
+
+  margin-left: 6px;
+
+  font-weight: bold;
+}
+.auth-switch {
+  margin-top: 20px;
+
+  text-align: center;
+}
+
+.auth-switch span {
+  color: blue;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
+.auth-text {
+  margin-top: 20px;
+
+  text-align: center;
+}
+
+.auth-text span {
+  color: blue;
+
+  cursor: pointer;
+
+  font-weight: bold;
+}
