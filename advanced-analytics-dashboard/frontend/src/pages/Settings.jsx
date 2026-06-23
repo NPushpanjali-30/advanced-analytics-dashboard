@@ -1,9 +1,9 @@
 
 import { useState } from "react";
-import { supabase } from "../supabase";
+// REAL (disabled): import { supabase } from "../supabase";
 
 export default function Settings() {
-  const [email, setEmail] = useState("");
+  const [email,  setEmail]  = useState("");
   const [apiKey, setApiKey] = useState("");
 
   async function inviteUser() {
@@ -13,10 +13,8 @@ export default function Settings() {
   async function generateKey() {
     const key = crypto.randomUUID();
     setApiKey(key);
-
-    await supabase.from("api_keys").insert({
-      key
-    });
+    // REAL (disabled): await supabase.from("api_keys").insert({ key });
+    // DEMO: key is stored in state only
   }
 
   return (

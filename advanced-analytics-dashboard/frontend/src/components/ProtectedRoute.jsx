@@ -6,12 +6,13 @@ export default function ProtectedRoute({ children }) {
   const [session, setSession] = useState(undefined);
 
   useEffect(() => {
-    // ✅ First get current session
+    // Checks localStorage for demo session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session ?? null);
     });
 
-    // ✅ Then listen for any changes
+    // REAL: supabase.auth.onAuthStateChange fires on token refresh etc.
+    // In demo mode the mock returns a no-op unsubscribe, so this is safe:
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (_event, session) => {
         setSession(session ?? null);

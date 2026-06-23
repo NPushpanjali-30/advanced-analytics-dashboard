@@ -9,38 +9,17 @@ export default function Topbar({ title }) {
   useEffect(() => {
     fetchNotifications();
 
-    // Real-time: listen for new reports
-    const reportSub = supabase
-      .channel("reports-channel")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "reports" },
-        (payload) => {
-          setNotifications((prev) => [{
-            id: payload.new.id,
-            text: `New report added: ${payload.new.title}`,
-            time: "Just now"
-          }, ...prev]);
-        }
-      )
-      .subscribe();
+    // REAL (disabled) — Supabase realtime:
+    // const reportSub = supabase.channel("reports-channel")
+    //   .on("postgres_changes", { event: "INSERT", schema: "public", table: "reports" }, ...)
+    //   .subscribe();
+    // const teamSub = supabase.channel("team-channel")
+    //   .on("postgres_changes", { event: "INSERT", schema: "public", table: "team_members" }, ...)
+    //   .subscribe();
+    // return () => { supabase.removeChannel(reportSub); supabase.removeChannel(teamSub); };
 
-    // Real-time: listen for new team members
-    const teamSub = supabase
-      .channel("team-channel")
-      .on("postgres_changes", { event: "INSERT", schema: "public", table: "team_members" },
-        (payload) => {
-          setNotifications((prev) => [{
-            id: payload.new.id,
-            text: `New member added: ${payload.new.full_name}`,
-            time: "Just now"
-          }, ...prev]);
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(reportSub);
-      supabase.removeChannel(teamSub);
-    };
+    // DEMO: no-op cleanup
+    return () => {};
   }, []);
 
   async function fetchNotifications() {

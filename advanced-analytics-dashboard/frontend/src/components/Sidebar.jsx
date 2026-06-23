@@ -13,12 +13,12 @@ export default function Sidebar() {
     async function fetchProfile() {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
-        const { data } = await supabase
-          .from("profiles")
-          .select("*")
-          .eq("id", user.id)
-          .single();
-        setProfile(data || { email: user.email });
+        // REAL (disabled):
+        // const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+        // setProfile(data || { email: user.email });
+
+        // DEMO: use session user directly
+        setProfile({ email: user.email, full_name: user.user_metadata?.full_name || "", avatar_url: "" });
       }
     }
     fetchProfile();
@@ -36,31 +36,19 @@ export default function Sidebar() {
       <div>
         <h3 style={{ padding: "20px" }}>Dashboard</h3>
 
-        <NavLink to="/overview" className={({ isActive }) => isActive ? "active" : ""}>
-          <LayoutDashboard size={16} /> Overview
-        </NavLink>
-        <NavLink to="/reports" className={({ isActive }) => isActive ? "active" : ""}>
-          <FileText size={16} /> Reports
-        </NavLink>
-        <NavLink to="/team" className={({ isActive }) => isActive ? "active" : ""}>
-          <Users size={16} /> Team
-        </NavLink>
-        <NavLink to="/analytics" className={({ isActive }) => isActive ? "active" : ""}>
-          <BarChart2 size={16} /> Analytics
-        </NavLink>
-        <NavLink to="/profile" className={({ isActive }) => isActive ? "active" : ""}>
-          <UserCircle size={16} /> Profile
-        </NavLink>
+        <NavLink to="/overview"   className={({ isActive }) => isActive ? "active" : ""}><LayoutDashboard size={16} /> Overview</NavLink>
+        <NavLink to="/reports"    className={({ isActive }) => isActive ? "active" : ""}><FileText size={16} /> Reports</NavLink>
+        <NavLink to="/team"       className={({ isActive }) => isActive ? "active" : ""}><Users size={16} /> Team</NavLink>
+        <NavLink to="/analytics"  className={({ isActive }) => isActive ? "active" : ""}><BarChart2 size={16} /> Analytics</NavLink>
+        <NavLink to="/profile"    className={({ isActive }) => isActive ? "active" : ""}><UserCircle size={16} /> Profile</NavLink>
       </div>
 
       <div className="sidebar-bottom">
-        {/* Dark Mode Toggle */}
         <button className="dark-toggle" onClick={() => setDark(!dark)}>
           {dark ? <Sun size={16} /> : <Moon size={16} />}
           {dark ? "Light Mode" : "Dark Mode"}
         </button>
 
-        {/* User Profile */}
         {profile && (
           <div className="sidebar-profile">
             {profile.avatar_url ? (
@@ -69,7 +57,7 @@ export default function Sidebar() {
               <div className="sidebar-avatar">{initial}</div>
             )}
             <div className="sidebar-user-info">
-              <p className="sidebar-name">{profile.full_name || "User"}</p>
+              <p className="sidebar-name">{profile.full_name || "Demo User"}</p>
               <p className="sidebar-email">{profile.email}</p>
             </div>
           </div>

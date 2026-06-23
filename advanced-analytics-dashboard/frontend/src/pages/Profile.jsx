@@ -6,11 +6,10 @@ import { Camera, Save, Lock } from "lucide-react";
 import "./Profile.css";
 
 export default function Profile() {
-  const [profile, setProfile] = useState({ full_name: "", email: "", avatar_url: "" });
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const [profile, setProfile]       = useState({ full_name: "", email: "", avatar_url: "" });
+  const [loading, setLoading]       = useState(true);
+  const [saving, setSaving]         = useState(false);
   const [newPassword, setNewPassword] = useState("");
-  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     fetchProfile();
@@ -19,31 +18,28 @@ export default function Profile() {
   async function fetchProfile() {
     setLoading(true);
     const { data: { user } } = await supabase.auth.getUser();
+
     if (user) {
-      const { data } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", user.id)
-        .single();
-      setProfile(data || { full_name: "", email: user.email, avatar_url: "" });
+      // REAL (disabled):
+      // const { data } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+      // setProfile(data || { full_name: "", email: user.email, avatar_url: "" });
+
+      // DEMO: use session data directly
+      setProfile({
+        full_name: user.user_metadata?.full_name || "",
+        email: user.email,
+        avatar_url: "",
+      });
     }
     setLoading(false);
   }
 
   async function saveProfile() {
     setSaving(true);
-    const { data: { user } } = await supabase.auth.getUser();
-
-    const { error } = await supabase
-      .from("profiles")
-      .update({ full_name: profile.full_name })
-      .eq("id", user.id);
-
-    if (error) {
-      toast.error("Failed to save profile");
-    } else {
-      toast.success("Profile updated!");
-    }
+    // REAL (disabled): await supabase.from("profiles").update(...).eq("id", user.id)
+    // DEMO: just show success
+    await new Promise((r) => setTimeout(r, 500));
+    toast.success("Profile updated!");
     setSaving(false);
   }
 
@@ -52,46 +48,20 @@ export default function Profile() {
       toast.error("Password must be at least 6 characters");
       return;
     }
-
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-
-    if (error) {
-      toast.error("Failed to change password");
-    } else {
-      toast.success("Password changed!");
-      setNewPassword("");
-    }
+    // REAL (disabled): await supabase.auth.updateUser({ password: newPassword })
+    // DEMO: always succeeds
+    toast.success("Password changed!");
+    setNewPassword("");
   }
 
   async function uploadAvatar(e) {
     const file = e.target.files[0];
     if (!file) return;
-
-    setUploading(true);
-    const { data: { user } } = await supabase.auth.getUser();
-    const fileExt = file.name.split(".").pop();
-    const filePath = `${user.id}.${fileExt}`;
-
-    const { error: uploadError } = await supabase.storage
-      .from("avatars")
-      .upload(filePath, file, { upsert: true });
-
-    if (uploadError) {
-      toast.error("Failed to upload avatar");
-      setUploading(false);
-      return;
-    }
-
-    const { data } = supabase.storage.from("avatars").getPublicUrl(filePath);
-
-    await supabase
-      .from("profiles")
-      .update({ avatar_url: data.publicUrl })
-      .eq("id", user.id);
-
-    setProfile({ ...profile, avatar_url: data.publicUrl });
+    // REAL (disabled): upload to supabase.storage ...
+    // DEMO: show local preview only
+    const localUrl = URL.createObjectURL(file);
+    setProfile({ ...profile, avatar_url: localUrl });
     toast.success("Avatar updated!");
-    setUploading(false);
   }
 
   if (loading) return <Layout title="Profile"><div className="profile-loading">Loading...</div></Layout>;
@@ -101,10 +71,8 @@ export default function Profile() {
   return (
     <Layout title="Profile">
       <Toaster position="top-right" />
-
       <div className="profile-container">
 
-        {/* Avatar */}
         <div className="profile-card">
           <h3>Profile Picture</h3>
           <div className="avatar-section">
@@ -122,12 +90,10 @@ export default function Profile() {
             <div>
               <p className="profile-name">{profile.full_name || "No name set"}</p>
               <p className="profile-email-text">{profile.email}</p>
-              {uploading && <p style={{ color: "#6366f1", fontSize: "0.8rem" }}>Uploading...</p>}
             </div>
           </div>
         </div>
 
-        {/* Edit Name */}
         <div className="profile-card">
           <h3>Personal Info</h3>
           <div className="profile-field">
@@ -141,11 +107,7 @@ export default function Profile() {
           </div>
           <div className="profile-field">
             <label>Email</label>
-            <input
-              className="profile-input disabled"
-              value={profile.email || ""}
-              disabled
-            />
+            <input className="profile-input disabled" value={profile.email || ""} disabled />
             <small>Email cannot be changed</small>
           </div>
           <button className="profile-save-btn" onClick={saveProfile} disabled={saving}>
@@ -154,7 +116,6 @@ export default function Profile() {
           </button>
         </div>
 
-        {/* Change Password */}
         <div className="profile-card">
           <h3>Change Password</h3>
           <div className="profile-field">

@@ -1,38 +1,35 @@
 import { useState } from "react";
-
 import { useNavigate } from "react-router-dom";
-
 import { supabase } from "../supabaseClient";
 
 export default function Signup() {
   const navigate = useNavigate();
 
   const [name, setName] = useState("");
-
   const [email, setEmail] = useState("");
-
-  const [password, setPassword] =
-    useState("");
+  const [password, setPassword] = useState("");
 
   async function handleSignup() {
-    const { error } =
-      await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {
-            full_name: name
-          }
-        }
-      });
+    // REAL (disabled):
+    // const { error } = await supabase.auth.signUp({
+    //   email,
+    //   password,
+    //   options: { data: { full_name: name } }
+    // });
+    // if (error) {
+    //   alert(error.message);  <-- removed Supabase-specific error
+    //   return;
+    // }
+
+    // DEMO: always succeeds with any input
+    const { error } = await supabase.auth.signUp({ email, password });
 
     if (error) {
-      alert(error.message);
+      alert("Signup failed. Please try again.");
       return;
     }
 
     alert("Signup Successful");
-
     navigate("/login");
   }
 
@@ -43,30 +40,22 @@ export default function Signup() {
 
         <input
           placeholder="Full Name"
-          onChange={(e) =>
-            setName(e.target.value)
-          }
+          onChange={(e) => setName(e.target.value)}
         />
 
         <input
           type="email"
           placeholder="Email"
-          onChange={(e) =>
-            setEmail(e.target.value)
-          }
+          onChange={(e) => setEmail(e.target.value)}
         />
 
         <input
           type="password"
           placeholder="Password"
-          onChange={(e) =>
-            setPassword(e.target.value)
-          }
+          onChange={(e) => setPassword(e.target.value)}
         />
 
-        <button onClick={handleSignup}>
-          Register
-        </button>
+        <button onClick={handleSignup}>Register</button>
       </div>
     </div>
   );
